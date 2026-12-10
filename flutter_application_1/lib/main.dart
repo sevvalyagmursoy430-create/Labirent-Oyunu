@@ -109,16 +109,20 @@ class _CastleMazeAppState extends State<CastleMazeApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: _navigatorKey,
-      debugShowCheckedModeBanner: false,
-      title: 'Şato Labirentleri',
-      theme: AppThemes.buildAppTheme(),
-      home: HomeScreen(
-        services: widget.services,
-        onContinueLevel: (level) => _openLevel(level, replace: false),
-        onOpenLevelSelect: () => _openLevelSelect(),
-        onOpenStory: (story) => _openStory(story, replace: false),
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) => widget.services.audio.handleUserInteraction(),
+      child: MaterialApp(
+        navigatorKey: _navigatorKey,
+        debugShowCheckedModeBanner: false,
+        title: 'Şato Labirentleri',
+        theme: AppThemes.buildAppTheme(),
+        home: HomeScreen(
+          services: widget.services,
+          onContinueLevel: (level) => _openLevel(level, replace: false),
+          onOpenLevelSelect: () => _openLevelSelect(),
+          onOpenStory: (story) => _openStory(story, replace: false),
+        ),
       ),
     );
   }

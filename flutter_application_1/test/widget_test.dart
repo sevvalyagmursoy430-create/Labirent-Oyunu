@@ -99,7 +99,15 @@ void main() {
         expect(File(world.backgroundAsset).existsSync(), isTrue);
         expect(File(world.princessAsset).existsSync(), isTrue);
         expect(File(world.diamondAsset).existsSync(), isTrue);
-        expect(File('assets/${world.musicAsset}').existsSync(), isTrue);
+        final musicFile = File('assets/${world.musicAsset}');
+        expect(musicFile.existsSync(), isTrue);
+        // Tüm 4 dünya müziği standart MP4/M4A (ftyp) kapsayıcısında olmalı
+        final header = musicFile.readAsBytesSync().sublist(4, 8);
+        expect(
+          String.fromCharCodes(header),
+          'ftyp',
+          reason: '${musicFile.path} geçerli MP4/M4A kapsayıcısında olmalı',
+        );
       }
 
       for (final sfx in const [

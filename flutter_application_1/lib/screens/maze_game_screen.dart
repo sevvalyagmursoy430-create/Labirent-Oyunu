@@ -970,6 +970,7 @@ class _MazeGameScreenState extends State<MazeGameScreen>
       autofocus: true,
       onKeyEvent: (event) {
         if (event is KeyDownEvent) {
+          widget.services.audio.handleUserInteraction();
           _pressedKeys.add(event.logicalKey);
           _swipeInput = Offset.zero;
         } else if (event is KeyUpEvent) {

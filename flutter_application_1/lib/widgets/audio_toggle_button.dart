@@ -20,8 +20,12 @@ class AudioToggleButton extends StatelessWidget {
       listenable: services.audio,
       builder: (context, _) {
         final muted = services.audio.isMuted;
+        final waitingGesture = services.audio.waitingForUserGesture;
+
         return Tooltip(
-          message: muted ? 'Müziği ve Sesleri Aç' : 'Müziği ve Sesleri Kapat',
+          message: waitingGesture
+              ? 'Müziği Başlat'
+              : (muted ? 'Müziği ve Sesleri Aç' : 'Müziği ve Sesleri Kapat'),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
@@ -29,10 +33,13 @@ class AudioToggleButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(24),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
-                width: 44,
                 height: 44,
+                padding: EdgeInsets.symmetric(
+                  horizontal: waitingGesture ? 12 : 0,
+                ),
+                constraints: const BoxConstraints(minWidth: 44),
                 decoration: BoxDecoration(
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(24),
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -56,15 +63,34 @@ class AudioToggleButton extends StatelessWidget {
                       ? null
                       : [
                           BoxShadow(
-                            color: accentColor.withValues(alpha: 0.4),
+                            color: accentColor.withValues(alpha: 0.45),
                             blurRadius: 12,
                           ),
                         ],
                 ),
-                child: Icon(
-                  muted ? Icons.volume_off_rounded : Icons.music_note_rounded,
-                  color: muted ? Colors.white60 : accentColor,
-                  size: 22,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      muted
+                          ? Icons.volume_off_rounded
+                          : Icons.music_note_rounded,
+                      color: muted ? Colors.white60 : accentColor,
+                      size: 22,
+                    ),
+                    if (waitingGesture) ...[
+                      const SizedBox(width: 5),
+                      Text(
+                        'Müziği Aç',
+                        style: TextStyle(
+                          color: accentColor,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),
